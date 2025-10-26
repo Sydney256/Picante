@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picante Application Results</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000;
+      background-image: radial-gradient(circle at top, #001a33, #000);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.8rem;
+      color: #00aaff;
+      text-shadow: 0 0 15px #00aaff;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+    .stats {
+      background-color: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(0, 170, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 170, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px 60px;
+      backdrop-filter: blur(10px);
+      width: 340px;
+      animation: fadeIn 1s ease;
+    }
+    .stat {
+      margin: 15px 0;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .label { color: #ccc; }
+    .value { color: #00aaff; font-weight: bold; }
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.85rem;
+      color: #555;
+      letter-spacing: 1px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Picante Application Results</h1>
+  <div class="stats">
+    <div class="stat"><span class="label">Passed:</span><span class="value" id="passed">0</span></div>
+    <div class="stat"><span class="label">Failed:</span><span class="value" id="failed">0</span></div>
+    <div class="stat"><span class="label">Failed Ranking:</span><span class="value" id="failedRank">0</span></div>
+  </div>
+  <footer>© 2025 Developer Studios | Live Linked to Roblox</footer>
+
+  <script>
+    const apiUrl = "https://picante-api.yourname.repl.co/stats"; // <-- Replace with your API
+
+    async function fetchStats() {
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        document.getElementById("passed").textContent = data.passed;
+        document.getElementById("failed").textContent = data.failed;
+        document.getElementById("failedRank").textContent = data.failedRank;
+      } catch (err) {
+        console.error("Failed to fetch:", err);
+      }
+    }
+
+    fetchStats();
+    setInterval(fetchStats, 5000); // Update every 5 seconds
+  </script>
+</body>
+</html>
